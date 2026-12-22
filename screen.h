@@ -4,9 +4,6 @@
 
 class screen: public Display, public Memory::Device {
 public:
-	void operator= (uint8_t c) override { _set(_acc, c); }
-	operator uint8_t () override { return _mem[_acc]; }
-
 	void checkpoint(Checkpoint &s) override;
 	void restore(Checkpoint &s) override;
 
@@ -16,7 +13,9 @@ public:
 	void set_upper(bool);
 
 private:
-	void _set(Memory::address a, uint8_t c);
+	void write(Memory::address a, uint8_t c) override;
+	uint8_t read(Memory::address a) override { return _mem[a]; }
+
 	void _redraw(void);
 
 	uint8_t _mem[SCREEN_RAM_SIZE];

@@ -13,7 +13,7 @@ public:
 
 	void reset();
 
-	void operator= (uint8_t);
+	void write(Memory::address, uint8_t);
 
 	// loads the currently-selected file
 	bool load_prg();

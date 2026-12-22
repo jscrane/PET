@@ -62,7 +62,7 @@ void screen::_redraw() {
  * should be taken from the lower- or upper-half of the character set;
  * this bit is set by POKE 59468, 14 and reset by POKE 59468, 12.
  */
-void screen::_set(Memory::address a, uint8_t c)
+void screen::write(Memory::address a, uint8_t c)
 {
 	a %= (CHARS_PER_LINE * SCREEN_LINES);
 

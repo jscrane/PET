@@ -56,11 +56,11 @@ void petio::tick() {
 		_ticks = 0;
 }
 
-void petio::operator=(uint8_t r) {
+void petio::write(Memory::address a, uint8_t r) {
 
-	Devices::operator=(r);
+	Devices::write(a, r);
 
-	switch (_acc - VIA_OFFSET) {
+	switch (a - VIA_OFFSET) {
 	case 0x08:
 		sound_frequency(r);
 		break;
@@ -84,23 +84,23 @@ bool petio::load_prg() {
 	uint8_t hi = _tape.read();
 	Memory::address a = lo + (hi << 8);
 	while (_tape.more())
-		memory[a++] = _tape.read();
+		memory.write(a++, _tape.read());
 
 	// based on mem_get/set_basic_text() from vice/petmem.c
-	memory[0xc7] = memory[0x28];
-	memory[0xc8] = memory[0x29];
+	memory.write(0xc7, memory.read(0x28));
+	memory.write(0xc8, memory.read(0x29));
 
 	lo = (uint8_t)(a & 0xff);
-	memory[0x2a] = lo;
-	memory[0x2c] = lo;
-	memory[0x2e] = lo;
-	memory[0xc9] = lo;
+	memory.write(0x2a, lo);
+	memory.write(0x2c, lo);
+	memory.write(0x2e, lo);
+	memory.write(0xc9, lo);
 
 	hi = (uint8_t)(a >> 8);
-	memory[0x2b] = hi;
-	memory[0x2d] = hi;
-	memory[0x2f] = hi;
-	memory[0xca] = hi;
+	memory.write(0x2b, hi);
+	memory.write(0x2d, hi);
+	memory.write(0x2f, hi);
+	memory.write(0xca, hi);
 
 	return true;
 }
