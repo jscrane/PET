@@ -85,6 +85,7 @@ bool petio::load_prg() {
 	Memory::address a = lo + (hi << 8);
 	while (_tape.more())
 		memory.write(a++, _tape.read());
+	_tape.seek(0);
 
 	// based on mem_get/set_basic_text() from vice/petmem.c
 	memory.write(0xc7, memory.read(0x28));
