@@ -85,6 +85,7 @@ bool petio::load_prg() {
 	Memory::address a = lo + (hi << 8);
 	while (_tape.more())
 		memory.write(a++, _tape.read());
+	_tape.seek(0);
 
 	// based on mem_get/set_basic_text() from vice/petmem.c
 	memory.write(0xc7, memory.read(0x28));
@@ -112,10 +113,10 @@ void petio::sound_off() {
 void petio::sound_on() {
 	if (_freq > 0) {
 		unsigned f = _freq;
-		if (_octave == 15)
-			f /= 2;
-		else if (_octave == 85)
+		if (_octave == 51)
 			f *= 2;
+		else if (_octave == 85)
+			f *= 4;
 		_sound.tone(f);
 	}
 }
@@ -124,7 +125,7 @@ void petio::sound_frequency(uint8_t p) {
 	if (p == 0)
 		sound_off();
 	else {
-		_freq = 1000000 / (16*p + 30);
+		_freq = 1000000 / (16*p + 32);
 		sound_on();
 	}
 }

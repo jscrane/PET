@@ -30,9 +30,11 @@
 #endif
 
 // rom set
+#define series2	2
+#define series4	4
+
 #if !defined(ROM_SET)
 #define ROM_SET	series4
-//#define ROM_SET series2
 #endif
 
 // character set

@@ -64,10 +64,12 @@ void screen::_redraw() {
  */
 void screen::write(Memory::address a, uint8_t c)
 {
-	a %= (CHARS_PER_LINE * SCREEN_LINES);
-
 	uint8_t cm = _mem[a];
 	if (c == cm)
+		return;
+
+	_mem[a] = c;
+	if (a >= CHARS_PER_LINE * SCREEN_LINES)
 		return;
 
 	struct resolution &r = resolutions[_resolution];
@@ -118,7 +120,6 @@ void screen::write(Memory::address a, uint8_t c)
 				drawPixel(x + 0, y + j, (b & 128)? FG_COLOUR: BG_COLOUR);
 		}
 	}
-	_mem[a] = c;
 }
 
 void screen::checkpoint(Checkpoint &s) {
