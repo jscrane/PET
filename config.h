@@ -2,7 +2,6 @@
 
 // Screen
 #define BG_COLOUR	BLACK
-#define FG_COLOUR	GREEN
 #define CHARS_PER_LINE  40
 #define SCREEN_LINES	25
 #define SCREEN_RAM_SIZE	0x0400
@@ -38,16 +37,19 @@
 #define ROM_SET		series4
 #define RAM		32768
 #define CHARSET_ROM	"roms/characters2.h"
+#define FG_COLOUR	GREEN
 
 #elif MODEL == pet3032
 #define ROM_SET		series2
 #define RAM		32768
 #define CHARSET_ROM	"roms/characters2.h"
+#define FG_COLOUR	GREEN
 
 #elif MODEL == pet2001
 #define ROM_SET		series1
 #define RAM		8192
 #define CHARSET_ROM	"roms/characters1.h"
+#define FG_COLOUR	WHITE
 
 #else
 #error "Unknown model: MODEL"
