@@ -97,6 +97,8 @@ static void function_keys(uint16_t key) {
 		files.rewind();
 		break;
 	case F4:
+		if (!files.filename())
+			break;
 		if (io.load_prg())
 			screen.statusf("Loaded %s", files.filename());
 		else
