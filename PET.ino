@@ -16,10 +16,6 @@
 #include "kbd.h"
 #include "petio.h"
 
-#if defined(USE_SPIRAM)
-#include <spiram.h>
-#endif
-
 #if ROM_SET == series4
 #include "roms/basic4_b000.h"
 #include "roms/basic4_c000.h"
@@ -44,15 +40,16 @@ prom basic_d000(basic2_d000, 4096);
 prom kernal(kernal2, 4096);
 prom edit(edit2, 2048);
 
-#else
-#error "ROM_SET not defined"
+#elif ROM_SET == series1
+
+// FIXME
 #endif
 
 Memory memory;
 r6502 cpu(memory);
 Arduino machine(cpu);
 
-ram<> pages[RAM_PAGES];
+ram<RAM> pages;
 flash_device tape("Tape", "prg", readonly);
 checkpoint_device chk("Chk");
 flash_filer files(PROGRAMS, tape, chk);
@@ -127,14 +124,9 @@ void setup() {
 	machine.begin();
 	ps2.begin();
 
-	DBG_INI("RAM:   %dkB at 0x%04x", RAM_PAGES, RAM_BASE);
-	for (int i = 0; i < RAM_PAGES; i++)
-		memory.put(pages[i], RAM_BASE + i * ram<>::page_size);
+	DBG_INI("RAM:   %dkB", RAM);
+	memory.put(pages, 0x0000);
 
-#if defined(USE_SPIRAM)
-	DBG_INI("SpiRAM: %dkB at 0x%04x", SPIRAM_EXTENT / 1024, SPIRAM_BASE);
-	memory.put(sram, SPIRAM_BASE, SPIRAM_EXTENT);
-#endif
 	memory.put(screen, 0x8000);
 	memory.put(io, 0xe800);
 
