@@ -73,6 +73,23 @@ void petio::write(Memory::address a, uint8_t r) {
 	}
 }
 
+#include "config.h"
+#if ROM_SET == series1
+#define TXTTAB	0x7a
+#define VARTAB	0x7c
+#define ARYTAB	0x7e
+#define STREND	0x80
+#define STAL	0xe3
+#define EAL	0xe5
+#else
+#define TXTTAB	0x28
+#define VARTAB	0x2a
+#define ARYTAB	0x2c
+#define STREND	0x2e
+#define STAL	0xc7
+#define EAL	0xc9
+#endif
+
 bool petio::load_prg() {
 
 	extern Memory memory;
@@ -88,20 +105,20 @@ bool petio::load_prg() {
 	_tape.seek(0);
 
 	// based on mem_get/set_basic_text() from vice/petmem.c
-	memory.write(0xc7, memory.read(0x28));
-	memory.write(0xc8, memory.read(0x29));
+	memory.write(STAL, memory.read(TXTTAB));
+	memory.write(STAL+1, memory.read(TXTTAB+1));
 
 	lo = (uint8_t)(a & 0xff);
-	memory.write(0x2a, lo);
-	memory.write(0x2c, lo);
-	memory.write(0x2e, lo);
-	memory.write(0xc9, lo);
+	memory.write(VARTAB, lo);
+	memory.write(ARYTAB, lo);
+	memory.write(STREND, lo);
+	memory.write(EAL, lo);
 
 	hi = (uint8_t)(a >> 8);
-	memory.write(0x2b, hi);
-	memory.write(0x2d, hi);
-	memory.write(0x2f, hi);
-	memory.write(0xca, hi);
+	memory.write(VARTAB+1, hi);
+	memory.write(ARYTAB+1, hi);
+	memory.write(STREND+1, hi);
+	memory.write(EAL+1, hi);
 
 	return true;
 }
