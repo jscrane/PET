@@ -41,8 +41,15 @@ prom kernal(kernal2, 4096);
 prom edit(edit2, 2048);
 
 #elif ROM_SET == series1
+#include "roms/basic1_c000.h"
+#include "roms/basic1_d000.h"
+#include "roms/kernal1.h"
+#include "roms/edit1.h"
 
-// FIXME
+prom basic_c000(basic1_c000, 4096);
+prom basic_d000(basic1_d000, 4096);
+prom kernal(kernal1, 4096);
+prom edit(edit1, 2048);
 #endif
 
 Memory memory;

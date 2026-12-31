@@ -18,8 +18,12 @@ See also [this useful document](http://www.zimmers.net/anonftp/pub/cbm/firmware/
 
 Header files are created from binary images using [makerom](https://github.com/jscrane/emul8/tree/master/util):
 
-	$ makerom -bp basic-2-c000.901465-01.bin basic2_c000 > basic2_c000.h
+```shell
+makerom -bp basic2_c000 basic-2-c000.901465-01.bin > basic2_c000.h
+```
 
 Character-set roms require further editing after conversion, e.g.:
 
-	$ makerom -b -p images/characters-2.901447-10.bin charset | sed -e 's/^\t0/\t{ 0/' -e 's/, $/, },/' -e 's/\[\]/\[256\]\[8\]/' > characters2.h
+```shell
+makerom -bp charset images/characters-2.901447-10.bin | sed -e 's/^\t0/\t{ 0/' -e 's/, $/, },/' -e 's/\[\]/\[256\]\[8\]/' > characters2.h
+```
